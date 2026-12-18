@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070914">
+  <title>crypchat · end-to-end encrypted chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <path d="M32 4 56 14v18c0 15-10 24-24 28C18 56 8 47 8 32V14z" fill="none" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="22" y="28" width="20" height="16" rx="3" fill="url(#g)"/>
+      <path d="M26 28v-5a6 6 0 0 1 12 0v5" fill="none" stroke="url(#g)" stroke-width="3.5"/>
+    </symbol>
+  </svg>
+  <div class="orb o1"></div><div class="orb o2"></div>
+
+  <section id="login" class="login">
+    <form id="loginForm" class="card glass">
+      <svg class="logo"><use href="#logo"/></svg>
+      <h1 class="brand">crypchat</h1>
+      <p class="tag">Private by design. Every message is encrypted before it leaves your device.</p>
+      <div class="chips"><span>ECDH P-256</span><span>AES-256-GCM</span><span>Zero-knowledge relay</span></div>
+      <input id="username" placeholder="Pick a username (a-z, 0-9, _)" autocomplete="off" required>
+      <button type="submit" class="primary">Enter securely</button>
+      <p id="loginErr" class="err"></p>
+      <button type="button" class="link" data-info>How does it work?</button>
+    </form>
+  </section>
+
+  <main id="app" class="app glass" hidden>
+    <aside class="side">
+      <div class="brandrow"><svg class="logo sm"><use href="#logo"/></svg><span class="brand">crypchat</span></div>
+      <div class="meCard">
+        <div id="meAvatar"></div>
+        <div class="meta"><b id="me"></b><div id="myFp" class="fp"></div></div>
+      </div>
+      <h3>Contacts</h3>
+      <ul id="users"></ul>
+      <p id="noUsers" class="hint">No one else is here yet. Open crypchat in another browser or a private window and join with a different name.</p>
+      <button class="link" data-info>How does it work?</button>
+    </aside>
+
+    <section class="chat">
+      <div id="empty" class="empty">
+        <svg class="logo big"><use href="#logo"/></svg>
+        <h2>Your conversations are sealed</h2>
+        <p>Select a contact to start an end-to-end encrypted chat. Not even the server can read what you send.</p>
+      </div>
+      <div id="pane" class="pane" hidden>
+        <header>
+          <div id="peerAvatar"></div>
+          <div class="meta"><b id="peerName"></b><small id="peerStatus"></small></div>
+          <span class="lock">🔒 End-to-end encrypted</span>
+        </header>
+        <details class="verify"><summary>Verify safety number</summary>
+          <div id="safety" class="fp"></div>
+          <small>Compare this number with your contact over a call or in person. If it matches, nobody is intercepting your keys.</small>
+        </details>
+        <div id="banner" class="banner" hidden></div>
+        <div id="messages" class="messages"></div>
+        <form id="composeForm" class="compose">
+          <input id="text" placeholder="Write an encrypted message…" autocomplete="off" disabled>
+          <button type="submit" class="primary" disabled aria-label="Send">➤</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="sheet glass">
+      <button id="closeModal" class="x" aria-label="Close">✕</button>
+      <h2>How crypchat keeps you private</h2>
+      <ol class="steps">
+        <li><b>Identity keys.</b> Your browser generates an ECDH P-256 key pair. The private key never leaves your device; only the public key is shared.</li>
+        <li><b>Key agreement.</b> Your private key plus your contact's public key produce the same shared secret on both sides, without ever sending it.</li>
+        <li><b>Key derivation.</b> HKDF-SHA256 turns that secret into a fresh AES-256-GCM key bound to the two public keys.</li>
+        <li><b>Encryption.</b> Each message gets a random IV. The sender, recipient and a counter are authenticated, so tampering and replays are detected.</li>
+        <li><b>Blind relay.</b> The server only forwards ciphertext. It cannot read, edit or forge messages.</li>
+        <li><b>Verification.</b> Key pinning warns you if a contact's key changes, and safety numbers let you confirm no one is in the middle.</li>
+      </ol>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

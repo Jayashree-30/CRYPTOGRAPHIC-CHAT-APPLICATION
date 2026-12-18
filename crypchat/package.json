@@ -1,0 +1,13 @@
+{
+  "name": "crypchat",
+  "version": "1.0.0",
+  "description": "End-to-end encrypted chat: ECDH + HKDF + AES-256-GCM, zero dependencies.",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
