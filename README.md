@@ -6,8 +6,6 @@ A working **end-to-end encrypted chat application**. Messages are encrypted in t
 
 Zero dependencies: just Node.js 20+ and the browser's built-in Web Crypto API.
 
-> 📘 Full write-up (architecture, protocol, threat model, viva questions): [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md)
-
 ## Features
 
 - Multi-user chat with online presence and offline message queueing
@@ -60,7 +58,7 @@ Open the app in two different browsers (or one normal and one private window, si
 6. **Server authentication:** registering returns a random bearer token. The sender identity is taken from the token, never from the request body, so users cannot impersonate each other. A username can only be re-claimed with its token.
 7. **MITM defence:** the server could swap public keys. TOFU pinning detects later changes, and safety numbers let two users confirm out-of-band that they see the same keys.
 
-## Known limitations (good "future work" for the write-up)
+## Known limitations
 
 - No forward secrecy: a compromised identity key exposes past messages. Fix: Double Ratchet (Signal protocol) with ephemeral keys.
 - Private keys live in `localStorage`; use non-extractable keys in IndexedDB or a passphrase-wrapped key.
